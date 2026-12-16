@@ -1,0 +1,28 @@
+class Solution:
+
+    #[], [""], ["#"]
+
+    def encode(self, strs: List[str]) -> str:
+        strs = [str(len(s)) + "é" + s for s in strs]
+        return "".join(strs)
+
+    def decode(self, s: str) -> List[str]:
+        strs = []
+
+        word = ""
+        i = 0
+        count = 0
+        while i < len(s):
+            
+            while s[i].isdigit():
+                count = count*10 + int(s[i])
+                i += 1
+
+            i += 1 # saute le é            
+
+            strs.append(s[i:i+count])
+            i += count
+            count = 0
+            
+        return strs
+            

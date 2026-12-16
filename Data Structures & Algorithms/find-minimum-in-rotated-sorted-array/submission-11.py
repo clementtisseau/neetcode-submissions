@@ -1,0 +1,14 @@
+class Solution:
+    def findMin(self, nums: List[int]) -> int:
+        i, k = 0, len(nums)-1
+
+        while nums[i] > nums[k]:    # it means the min number is in ]i,k]
+            j = (i+k)//2
+            if nums[j] > nums[k]:   # it is in ]j,k]
+                i = j+1  
+            else:                   # it is in ]i,j]
+                k = j
+                i += 1
+        
+        return nums[i]
+        
